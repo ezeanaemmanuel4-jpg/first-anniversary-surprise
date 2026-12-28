@@ -63,7 +63,15 @@ function renderProjects(filter = 'all') {
     </article>`).join('');
 }
 
-renderProjects();
+const pageCategory = document.body.dataset.category || 'all';
+
+filters.forEach((button) => {
+  const active = button.dataset.filter === pageCategory;
+  button.classList.toggle('active', active);
+  button.setAttribute('aria-pressed', String(active));
+});
+
+renderProjects(pageCategory);
 
 filters.forEach((button) => {
   button.addEventListener('click', () => {
